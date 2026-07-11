@@ -1,0 +1,23 @@
+services:
+  dreamer_test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - .:/app
+    environment:
+      PYTHONPATH: "/app:$PYTHONPATH"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "all"
+    command: ["sleep", "infinity"]
+    container_name: Dreamer_test
+    ports:
+      - 6901:6006 # tensorboard
